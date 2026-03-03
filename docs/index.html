@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideCompare | Tamakloe Ventures</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --text:#0f172a;
+      --muted:#64748b;
+      --card:#ffffff;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+      --blue:#2563eb;
+      --blue2:#1d4ed8;
+      --pink:#ff00bf;
+      --pink2:#e600ac;
+      --green:#22c55e;
+      --ring: 0 0 0 4px rgba(37,99,235,.15);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; padding:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji"; color:var(--text); background:#f6f7fb; }
+
+    a{ color:inherit; text-decoration:none; }
+    button{ font-family: inherit; }
+
+    /* HERO */
+    .hero{
+      position:relative;
+      min-height: 78vh;
+      display:flex;
+      align-items:center;
+      padding: 64px 20px;
+      background: url("assets/hero-bg.jpg") center/cover no-repeat;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(2,6,23,.70) 0%, rgba(2,6,23,.35) 55%, rgba(2,6,23,.15) 100%);
+    }
+
+    .wrap{
+      width:100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      position:relative;
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 42px;
+      align-items:center;
+    }
+
+    .hero-copy{
+      color:#fff;
+      max-width: 620px;
+    }
+    .hero-copy h1{
+      margin:0 0 14px;
+      font-size: clamp(2.4rem, 4.2vw, 4.1rem);
+      line-height:1.05;
+      letter-spacing:-0.02em;
+      text-shadow: 0 10px 24px rgba(0,0,0,.35);
+    }
+    .hero-copy p{
+      margin:0 0 22px;
+      font-size: clamp(1.0rem, 1.35vw, 1.25rem);
+      line-height:1.5;
+      color: rgba(255,255,255,.92);
+      text-shadow: 0 8px 20px rgba(0,0,0,.25);
+      max-width: 560px;
+    }
+
+    .cta-row{
+      display:flex;
+      gap: 14px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top: 18px;
+    }
+
+    .btn{
+      border:0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor:pointer;
+      transition: transform .08s ease, filter .15s ease, box-shadow .15s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      background: linear-gradient(90deg, var(--blue), var(--blue2));
+      color:#fff;
+      box-shadow: 0 10px 22px rgba(37,99,235,.35);
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.95);
+      color: var(--blue);
+      box-shadow: 0 10px 22px rgba(2,6,23,.15);
+    }
+    .btn.primary:hover{ filter: brightness(1.03); }
+    .btn.ghost:hover{ filter: brightness(.98); }
+
+    /* Booking Card */
+    .card{
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border: 1px solid rgba(15,23,42,.06);
+    }
+    .card h2{
+      margin: 0 0 18px;
+      font-size: 1.7rem;
+      letter-spacing:-0.01em;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .label{
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .input{
+      width:100%;
+      padding: 12px 12px;
+      border: 1px solid rgba(100,116,139,.35);
+      border-radius: 12px;
+      font-size: 1rem;
+      outline:none;
+      transition: box-shadow .15s ease, border-color .15s ease;
+      background:#fff;
+    }
+    .input:focus{
+      border-color: rgba(37,99,235,.55);
+      box-shadow: var(--ring);
+    }
+
+    .row2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn.submit{
+      width:100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #10b981, #84cc16);
+      color:#fff;
+      font-weight: 900;
+      letter-spacing: .02em;
+      box-shadow: 0 10px 22px rgba(16,185,129,.30);
+    }
+    .btn.submit:hover{ filter: brightness(1.02); }
+
+    .hint{
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height:1.45;
+    }
+
+    /* MAIN SECTIONS */
+    main{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 40px 20px 16px;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size: 2rem;
+      margin: 8px 0 22px;
+      letter-spacing:-0.02em;
+    }
+
+    .rides{
+      display:flex;
+      justify-content:center;
+      gap: 22px;
+      flex-wrap:wrap;
+    }
+
+    .ride-card{
+      width: min(420px, 100%);
+      background:#fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 22px rgba(15,23,42,.10);
+      border:1px solid rgba(15,23,42,.06);
+      padding: 20px;
+    }
+
+    .ride-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .ride-brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .logo{
+      width: 44px;
+      height: 44px;
+      display:inline-block;
+    }
+
+    .ride-meta{
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .ride-actions{
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .btn.uber{
+      background: #111827;
+      color:#fff;
+      flex: 1 1 220px;
+      justify-content:center;
+    }
+    .btn.lyft{
+      background: linear-gradient(90deg, var(--pink), var(--pink2));
+      color:#fff;
+      flex: 1 1 220px;
+      justify-content:center;
+    }
+
+    .small-link{
+      font-size: 0.88rem;
+      color: var(--blue);
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 42px;
+      background: #0f172a;
+      color: rgba(255,255,255,.90);
+      padding: 24px 20px;
+    }
+    .footer-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .wrap{ grid-template-columns: 1fr; }
+      .hero{ min-height: unset; padding: 52px 16px; }
+      .card{ max-width: 560px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Find Your Best Ride</h1>
+        <p>Compare Uber and Lyft. Save money and time with real-time ride options.</p>
+
+        <div class="cta-row">
+          <button class="btn primary" id="btnCompare">Compare Rides Now</button>
+          <button class="btn ghost" id="btnScrollBooking">Book a Ride</button>
+        </div>
+      </div>
+
+      <div class="card" id="bookingCard">
+        <h2>Compare &amp; Book Your Ride</h2>
+
+        <form id="rideForm">
+          <div class="field">
+            <div class="label">Pickup</div>
+            <input class="input" type="text" id="pickup" placeholder="Pickup location" autocomplete="off" required />
+          </div>
+
+          <div class="field">
+            <div class="label">Dropoff</div>
+            <input class="input" type="text" id="dropoff" placeholder="Where to?" autocomplete="off" required />
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <div class="label">Date</div>
+              <input class="input" type="date" id="rideDate" required />
+            </div>
+            <div class="field">
+              <div class="label">Time</div>
+              <input class="input" type="time" id="rideTime" required />
+            </div>
+          </div>
+
+          <button class="btn submit" type="submit" id="btnFindRates">Find Best Rates</button>
+        </form>
+
+        <div class="hint">
+          Note: This app uses Uber &amp; Lyft deep links (no pricing APIs yet). You’ll confirm final price inside the official apps/sites.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- AVAILABLE RIDES -->
+  <main>
+    <h2 class="section-title" id="availableRides">Available Rides</h2>
+
+    <section class="rides">
+
+      <!-- UBER -->
+      <div class="ride-card">
+        <div class="ride-head">
+          <div class="ride-brand">
+            <!-- Simple Uber-like icon (not official trademark) -->
+            <svg class="logo" viewBox="0 0 64 64" aria-label="Uber">
+              <rect x="6" y="6" width="52" height="52" rx="12" fill="#111827"/>
+              <circle cx="32" cy="32" r="12" fill="#fff"/>
+              <circle cx="32" cy="32" r="6.5" fill="#111827"/>
+            </svg>
+            Uber
+          </div>
+          <div style="font-weight:800;color:#111827;">Official</div>
+        </div>
+        <p class="ride-meta" id="uberMeta">Enter your pickup &amp; dropoff above to generate your Uber link.</p>
+        <div class="ride-actions">
+          <button class="btn uber" id="btnUber">Book with Uber</button>
+        </div>
+      </div>
+
+      <!-- LYFT -->
+      <div class="ride-card">
+        <div class="ride-head">
+          <div class="ride-brand">
+            <!-- Simple Lyft-like icon (not official trademark) -->
+            <svg class="logo" viewBox="0 0 64 64" aria-label="Lyft">
+              <rect x="6" y="6" width="52" height="52" rx="12" fill="#ff00bf"/>
+              <path d="M20 42V22h8c7 0 11 3 11 10v10h-7V32c0-3-1-4-4-4h-1v14h-7zm25 0V22h7v20h-7z"
+                    fill="#fff"/>
+            </svg>
+            Lyft
+          </div>
+          <div style="font-weight:800;color:#111827;">Official</div>
+        </div>
+        <p class="ride-meta" id="lyftMeta">Enter your pickup &amp; dropoff above to generate your Lyft link.</p>
+        <div class="ride-actions">
+          <button class="btn lyft" id="btnLyft">Book with Lyft</button>
+          <a class="small-link" href="https://www.lyft.com/i/ELVIS98387" target="_blank" rel="noopener">
+            Use Elvis’s Lyft referral
+          </a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2024 Tamakloe Ventures LLC. All rights reserved.</div>
+      <div style="opacity:.85;">RideCompare (MVP) • Deep-link booking</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================
+    // DEBUG + UTIL
+    // =========================
+    const LOG_PREFIX = "[RideCompare]";
+    const log = (...args) => console.log(LOG_PREFIX, ...args);
+
+    function qs(id){ return document.getElementById(id); }
+
+    function safe(val){
+      return (val || "").trim();
+    }
+
+    // Build deep links WITHOUT coordinates (no APIs).
+    // Uber supports formatted_address fields on the mobile web flow.
+    function buildUberLink(pickup, dropoff){
+      const p = encodeURIComponent(pickup);
+      const d = encodeURIComponent(dropoff);
+      return `https://m.uber.com/ul/?action=setPickup&pickup[formatted_address]=${p}&dropoff[formatted_address]=${d}`;
+    }
+
+    // Lyft deep link format is less consistent across regions, but this URL often lands users
+    // in the booking flow. If it doesn't prefill, it still takes them to Lyft to complete.
+    function buildLyftLink(pickup, dropoff){
+      const p = encodeURIComponent(pickup);
+      const d = encodeURIComponent(dropoff);
+      return `https://www.lyft.com/ride?id=lyft&pickup[formatted_address]=${p}&destination[formatted_address]=${d}`;
+    }
+
+    // =========================
+    // STATE
+    // =========================
+    const state = {
+      pickup: "",
+      dropoff: "",
+      date: "",
+      time: "",
+      uberLink: "",
+      lyftLink: ""
+    };
+
+    // =========================
+    // INIT
+    // =========================
+    document.addEventListener("DOMContentLoaded", () => {
+      log("DOM loaded");
+
+      const btnCompare = qs("btnCompare");
+      const btnScrollBooking = qs("btnScrollBooking");
+      const bookingCard = qs("bookingCard");
+      const form = qs("rideForm");
+
+      const btnUber = qs("btnUber");
+      const btnLyft = qs("btnLyft");
+
+      btnCompare.addEventListener("click", () => {
+        bookingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        qs("pickup").focus();
+        log("Compare button clicked → scroll to booking");
+      });
+
+      btnScrollBooking.addEventListener("click", () => {
+        bookingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        log("Book a Ride clicked → scroll to booking");
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        state.pickup = safe(qs("pickup").value);
+        state.dropoff = safe(qs("dropoff").value);
+        state.date = qs("rideDate").value;
+        state.time = qs("rideTime").value;
+
+        log("Form submit:", { ...state });
+
+        if(!state.pickup || !state.dropoff){
+          alert("Please enter both pickup and dropoff locations.");
+          return;
+        }
+
+        state.uberLink = buildUberLink(state.pickup, state.dropoff);
+        state.lyftLink = buildLyftLink(state.pickup, state.dropoff);
+
+        qs("uberMeta").textContent = `Ready: ${state.pickup} → ${state.dropoff}`;
+        qs("lyftMeta").textContent = `Ready: ${state.pickup} → ${state.dropoff}`;
+
+        // Save last ride (optional)
+        try{
+          const history = JSON.parse(localStorage.getItem("rideHistory") || "[]");
+          history.unshift({ pickup: state.pickup, dropoff: state.dropoff, date: state.date, time: state.time, ts: Date.now() });
+          localStorage.setItem("rideHistory", JSON.stringify(history.slice(0,10)));
+          log("Saved rideHistory (last 10)");
+        } catch(err){
+          log("LocalStorage save error:", err);
+        }
+
+        // Auto-scroll to ride buttons
+        qs("availableRides").scrollIntoView({ behavior:"smooth", block:"start" });
+      });
+
+      btnUber.addEventListener("click", () => {
+        if(!state.uberLink){
+          alert("Enter pickup and dropoff first, then click “Find Best Rates”.");
+          return;
+        }
+        log("Opening Uber:", state.uberLink);
+        window.open(state.uberLink, "_blank", "noopener");
+      });
+
+      btnLyft.addEventListener("click", () => {
+        if(!state.lyftLink){
+          alert("Enter pickup and dropoff first, then click “Find Best Rates”.");
+          return;
+        }
+        log("Opening Lyft:", state.lyftLink);
+        window.open(state.lyftLink, "_blank", "noopener");
+      });
+    });
+  </script>
+
+</body>
+</html>
